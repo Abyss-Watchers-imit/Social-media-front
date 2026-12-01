@@ -1,3 +1,4 @@
+import { apiRequest } from './client';
 const POSTS_KEY = 'mock_posts';
 
 const DEFAULT_POSTS = [
@@ -62,64 +63,6 @@ function getCurrentUser() {
   }
 }
 
-export async function getPosts() {
-  await delay();
-  return loadPosts().sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-}
-
-export async function createPost(text, imageFile) {
-  await delay(500);
-
-  let imageUrl = null;
-  if (imageFile) imageUrl = await fileToBase64(imageFile);
-
-  const me = getCurrentUser();
-  const newPost = {
-    _id: 'p' + Date.now(),
-    author: {
-      id: me?.id || 'guest',
-      name: me?.name || 'Гость',
-      avatar: me?.avatar || null,
-    },
-    text,
-    imageUrl,
-    likes: 0,
-    likedBy: [],
-    comments: [],
-    createdAt: new Date().toISOString(),
-  };
-
-  const posts = loadPosts();
-  posts.unshift(newPost);
-  savePosts(posts);
-  return newPost;
-}
-
-export async function toggleLike(postId) {
-  await delay(150);
-  const me = getCurrentUser();
-  if (!me) throw new Error('Войдите, чтобы лайкать');
-
-  const posts = loadPosts();
-  const post = posts.find(p => p._id === postId);
-  if (!post) throw new Error('Пост не найден');
-
-  if (!post.likedBy) post.likedBy = [];
-
-  const idx = post.likedBy.indexOf(me.id);
-  if (idx >= 0) {
-   
-    post.likedBy.splice(idx, 1);
-    post.likes = Math.max(0, post.likes - 1);
-  } else {
-    
-    post.likedBy.push(me.id);
-    post.likes += 1;
-  }
-
-  savePosts(posts);
-  return { likes: post.likes, likedBy: post.likedBy };
-}
 
 export async function addComment(postId, text) {
   await delay(250);
@@ -151,4 +94,49 @@ function fileToBase64(file) {
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });
+}
+
+// Helper to convert Go's Post JSON into the shape Yaroslav's UI components expect
+function mapGoPostToUI(p) {
+  return {
+    _id: p.post_id,
+    author: {
+      id: p.author,
+      name: p.author,
+      avatar: null,
+    },
+    text: p.content,
+    imageUrl: null,
+    likes: p.likes || 0,
+    likedBy: [],
+    comments: [],
+    createdAt: new Date().toISOString(),
+  };
+}
+
+export async function getPosts() {
+  const posts = await apiRequest('/feed');
+  return (posts || []).map(mapGoPostToUI);
+}
+
+export async function createPost(text) {
+  const me = getCurrentUser();
+  const authorName = me?.name || 'Гость';
+
+  const created = await apiRequest('/posts', {
+    method: 'POST',
+    body: {
+      author: authorName,
+      content: text,
+    },
+  });
+
+  return mapGoPostToUI(created);
+}
+
+export async function toggleLike(postId) {
+  const data = await apiRequest(`/posts/${postId}/like`, {
+    method: 'POST',
+  });
+  return { likes: data.likes, likedBy: [] };
 }
