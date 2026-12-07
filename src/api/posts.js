@@ -2,36 +2,6 @@ import { apiRequest } from './client';
 import { getMe } from './auth';
 const POSTS_KEY = 'mock_posts';
 
-const DEFAULT_POSTS = [
-  {
-    _id: 'p1',
-    author: { id: 'u1', name: 'Иванов И. И.', avatar: null },
-    text: 'Как же круто жить на кубани!',
-    imageUrl: 'https://via.placeholder.com/600x400',
-    likes: 2,
-    likedBy: ['u2'],                        
-    comments: [
-      {
-        _id: 'c1',
-        author: { id: 'u2', name: 'Петрова А. С.', avatar: null },
-        text: 'Согласна! 🔥',
-        createdAt: new Date(Date.now() - 3600_000).toISOString(),
-      },
-    ],
-    createdAt: new Date(Date.now() - 2 * 3600_000).toISOString(),
-  },
-  {
-    _id: 'p2',
-    author: { id: 'u2', name: 'Петрова А. С.', avatar: null },
-    text: 'Всем привет! Это мой первый пост 👋',
-    imageUrl: null,
-    likes: 5,
-    likedBy: [],
-    comments: [],
-    createdAt: new Date(Date.now() - 26 * 3600_000).toISOString(),
-  },
-];
-
 function loadPosts() {
   const raw = localStorage.getItem(POSTS_KEY);
   if (!raw) {
@@ -65,39 +35,6 @@ function getCurrentUser() {
 }
 
 
-export async function addComment(postId, text) {
-  await delay(250);
-  const me = getCurrentUser();
-  if (!me) throw new Error('Войдите, чтобы комментировать');
-  if (!text.trim()) throw new Error('Комментарий пустой');
-
-  const posts = loadPosts();
-  const post = posts.find(p => p._id === postId);
-  if (!post) throw new Error('Пост не найден');
-
-  const comment = {
-    _id: 'c' + Date.now(),
-    author: { id: me.id, name: me.name, avatar: me.avatar || null },
-    text: text.trim(),
-    createdAt: new Date().toISOString(),
-  };
-
-  if (!post.comments) post.comments = [];
-  post.comments.push(comment);
-  savePosts(posts);
-  return comment;
-}
-
-function fileToBase64(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onloadend = () => resolve(reader.result);
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-// Helper to convert Go's Post JSON into the shape Yaroslav's UI components expect
 function mapGoPostToUI(p) {
   return {
     _id: p.post_id,
@@ -107,14 +44,50 @@ function mapGoPostToUI(p) {
       avatar: null,
     },
     text: p.content,
-    imageUrl: p.image_url ? `http://localhost:8080${p.image_url}` : null,
+    imageUrl: p.image_url || null,
     likes: p.likes || 0,
     likedBy: [],
-    comments: [],
+    comments: (p.comments || []).map(c => ({
+      _id: c.comment_id,
+      author: {
+        id: c.author,
+        name: c.author,
+        avatar: null,
+      },
+      text: c.content,
+      createdAt: c.created_at,
+    })),
     createdAt: new Date().toISOString(),
   };
 }
 
+export async function addComment(postId, text) {
+  const c = await apiRequest(`/posts/${postId}/comments`, {
+    method: 'POST',
+    body: { content: text },
+  });
+
+  return {
+    _id: c.comment_id,
+    author: {
+      id: c.author,
+      name: c.author,
+      avatar: null,
+    },
+    text: c.content,
+    createdAt: c.created_at,
+  };
+}
+
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
 
 export async function getPosts() {
   const posts = await apiRequest('/feed');
