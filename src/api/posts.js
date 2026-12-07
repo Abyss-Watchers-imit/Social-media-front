@@ -1,4 +1,5 @@
 import { apiRequest } from './client';
+import { getMe } from './auth';
 const POSTS_KEY = 'mock_posts';
 
 const DEFAULT_POSTS = [
@@ -119,15 +120,33 @@ export async function getPosts() {
   return (posts || []).map(mapGoPostToUI);
 }
 
-export async function createPost(text) {
-  const me = getCurrentUser();
+export async function uploadImage(file) {
+  const formData = new FormData();
+  formData.append('image', file);
+
+  const data = await apiRequest('/upload', {
+    method: 'POST',
+    body: formData,
+  });
+
+  return data.image_url; // e.g., "/uploads/173355123456.jpg"
+}
+
+export async function createPost(text, imageFile = null) {
+  const me = await getMe();
   const authorName = me?.name || 'Гость';
+
+  let imageUrl = null;
+  if (imageFile) {
+    imageUrl = await uploadImage(imageFile);
+  }
 
   const created = await apiRequest('/posts', {
     method: 'POST',
     body: {
       author: authorName,
       content: text,
+      image_url: imageUrl,
     },
   });
 

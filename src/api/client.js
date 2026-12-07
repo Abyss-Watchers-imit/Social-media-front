@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:8080';
+const API_URL = 'http://localhost:8080/api';
 
 export async function apiRequest(path, options = {}) {
   const token = localStorage.getItem('token');
