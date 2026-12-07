@@ -1,6 +1,6 @@
 import React from 'react';
 import ProfileHeader from '../components/profile/ProfileHeader';
-import FriendsList from '../components/profile/FriendsList';
+
 
 export default function ProfilePage() {
   return (
@@ -13,7 +13,6 @@ export default function ProfilePage() {
       boxShadow: '0 4px 12px rgba(0,0,0,0.15)'
     }}>
       <ProfileHeader />
-      <FriendsList />
     </div>
   );
 }
