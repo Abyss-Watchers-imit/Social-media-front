@@ -107,13 +107,14 @@ function mapGoPostToUI(p) {
       avatar: null,
     },
     text: p.content,
-    imageUrl: null,
+    imageUrl: p.image_url ? `http://localhost:8080${p.image_url}` : null,
     likes: p.likes || 0,
     likedBy: [],
     comments: [],
     createdAt: new Date().toISOString(),
   };
 }
+
 
 export async function getPosts() {
   const posts = await apiRequest('/feed');
@@ -122,15 +123,21 @@ export async function getPosts() {
 
 export async function uploadImage(file) {
   const formData = new FormData();
-  formData.append('image', file);
+  const filename = file.name || 'image.jpg';
+  formData.append('image', file, filename);
 
   const data = await apiRequest('/upload', {
     method: 'POST',
     body: formData,
   });
 
-  return data.image_url; // e.g., "/uploads/173355123456.jpg"
+  if (!data?.image_url) {
+    throw new Error('Сервер не вернул ссылку на изображение');
+  }
+
+  return data.image_url;
 }
+
 
 export async function createPost(text, imageFile = null) {
   const me = await getMe();
