@@ -6,8 +6,8 @@
 .createBtn {
   width: 100%; 
   padding: 12px; 
-  background-color: #0077c2; 
-  color: white;
+  background-color: var(--bg-card); 
+  color: var(--text-main);
   border: none; 
   border-radius: 6px; 
   font-size: 16px; 
@@ -21,9 +21,9 @@
   transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 .createBtn:hover { 
-  background-color: #0066a8; 
+  filter: brightness(0.9); 
   transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(0, 119, 194, 0.4);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
 }
 .createBtn:active {
   transform: translateY(1px);
@@ -31,7 +31,8 @@
 }
 
 .form {
-  background-color: #1c7db1; 
+  background-color: var(--bg-card); 
+  color: var(--text-main);
   border-radius: 8px; 
   padding: 16px;
   margin-bottom: 20px; 
@@ -54,6 +55,8 @@
   font-family: inherit; 
   resize: vertical;
   transition: all 0.2s ease;
+  background-color: var(--bg-main);
+  color: var(--text-main);
 }
 .textarea:focus {
   outline: none;
@@ -62,10 +65,11 @@
 }
 
 .fileInput { display: none; }
+
 .attachBtn {
-  background-color: rgba(255,255,255,0.1); 
-  color: white;
-  border: 1px dashed rgba(255,255,255,0.5); 
+  background-color: var(--bg-main); 
+  color: var(--text-main);
+  border: 1px dashed var(--text-muted); 
   border-radius: 4px;
   padding: 10px; 
   cursor: pointer; 
@@ -78,8 +82,7 @@
   transition: all 0.2s ease;
 }
 .attachBtn:hover {
-  background-color: rgba(255,255,255,0.2);
-  border-color: rgba(255,255,255,0.8);
+  filter: brightness(0.95);
 }
 .attachBtn:disabled {
   opacity: 0.7;
@@ -150,7 +153,8 @@
 }
 
 .post {
-  background-color: #1c7db1; 
+  background-color: var(--bg-card);
+  color: var(--text-main);
   border-radius: 8px; 
   padding: 16px;
   margin-bottom: 20px; 
@@ -180,8 +184,8 @@
   width: 40px; 
   height: 40px; 
   border-radius: 50%; 
-  background: #fff;
-  color: #0088cc; 
+  background: var(--bg-main);
+  color: var(--text-main); 
   display: flex; 
   align-items: center; 
   justify-content: center;
@@ -207,7 +211,11 @@
   transform: scale(1.02);
 }
 
-.postText { font-size: 16px; margin: 0 0 12px 0; }
+.postText { 
+  font-size: 16px; 
+  margin: 0 0 12px 0; 
+  color: var(--text-main); 
+}
 
 .postFooter { 
   display: flex; 
@@ -224,6 +232,7 @@
   cursor: pointer; 
   transition: all 0.2s ease;
   user-select: none;
+  color: var(--text-muted);
 }
 .action:hover { 
   color: #ff4d6d; 
@@ -243,11 +252,14 @@
   100% { transform: scale(1); }
 }
 
-.time { font-size: 12px; }
+.time { 
+  font-size: 12px; 
+  color: var(--text-muted);
+}
 
 .commentsBlock {
   margin-top: 12px;
-  border-top: 1px solid rgba(255,255,255,0.2);
+  border-top: 1px solid rgba(128, 128, 128, 0.3); /* Универсальный серый цвет для границы */
   padding-top: 12px;
   animation: expandComments 0.3s ease-out forwards;
   transform-origin: top;
@@ -269,9 +281,9 @@
 }
 
 .commentsList::-webkit-scrollbar { width: 6px; }
-.commentsList::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); border-radius: 3px; }
-.commentsList::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 3px; }
-.commentsList::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.5); }
+.commentsList::-webkit-scrollbar-track { background: rgba(128,128,128,0.1); border-radius: 3px; }
+.commentsList::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.4); border-radius: 3px; }
+.commentsList::-webkit-scrollbar-thumb:hover { background: rgba(128,128,128,0.6); }
 
 .comment {
   display: flex;
@@ -284,8 +296,8 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #fff;
-  color: #0088cc;
+  background: var(--bg-main);
+  color: var(--text-main);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -297,7 +309,8 @@
 .commentAvatar img { width: 100%; height: 100%; object-fit: cover; }
 
 .commentBody {
-  background: rgba(255,255,255,0.1);
+  background: var(--bg-main); 
+  color: var(--text-main);
   border-radius: 8px;
   padding: 6px 10px;
   flex: 1;
@@ -327,6 +340,8 @@
   resize: none;
   min-height: 36px;
   transition: all 0.2s ease;
+  background-color: var(--bg-main);
+  color: var(--text-main);
 }
 .commentInput:focus {
   outline: none;
@@ -358,7 +373,7 @@
 .commentSubmit:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .skeleton {
-  background: rgba(255,255,255,0.15); 
+  background: rgba(128,128,128,0.2); 
   border-radius: 8px; 
   height: 120px;
   margin-bottom: 20px; 
@@ -374,6 +389,7 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
 .container { 
   width: 100%; 
   max-width: 600px; 

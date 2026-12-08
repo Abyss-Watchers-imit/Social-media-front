@@ -15,11 +15,8 @@ export default function Sidebar() {
   return (
     <aside className="sidebar-area">
       <div className="sidebar-user">
-        <div style={{
-          width: 32, height: 32, borderRadius: '50%', background: '#fff',
-          color: '#0088cc', display: 'flex', alignItems: 'center',
-          justifyContent: 'center', overflow: 'hidden'
-        }}>
+        <div style={{width: 32, height: 32, borderRadius: '50%', background: 'var(--bg-card)', color: 'var(--text-main)', display: 'flex', alignItems: 'center',justifyContent: 'center', overflow: 'hidden'}}>
+        
           {user?.avatar
             ? <img src={user.avatar} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             : <User size={20} />}
@@ -33,7 +30,7 @@ export default function Sidebar() {
         <button
           onClick={handleLogout}
           className="nav-link"
-          style={{ background: 'none', border: 'none', color: 'white', textAlign: 'left', cursor: 'pointer', font: 'inherit' }}
+          style={{ background: 'none', border: 'none', color: 'var(--text-main)', textAlign: 'left', cursor: 'pointer', font: 'inherit' }}
         >
           <LogOut size={18} /> Выйти
         </button>

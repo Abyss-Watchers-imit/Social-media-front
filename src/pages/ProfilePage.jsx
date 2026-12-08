@@ -43,7 +43,7 @@ export default function ProfilePage() {
     }}>
       
       <div style={{
-        backgroundColor: '#1c7db1',
+        backgroundColor: 'var(--bg-card)',
         borderRadius: '8px',
         padding: '24px',
         boxShadow: '0 4px 12px rgba(0,0,0,0.15)'
@@ -58,20 +58,20 @@ export default function ProfilePage() {
         {isLoading ? (
           <div style={{ textAlign: 'center', opacity: 0.7 }}>Загрузка постов...</div>
         ) : posts.length === 0 ? (
-          <div style={{ textAlign: 'center', opacity: 0.7, padding: '20px', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '8px' }}>
+          <div style={{ textAlign: 'center', opacity: 0.7, padding: '20px', backgroundColor: 'var(--bg-card)', borderRadius: '8px' }}>
             Вы пока не написали ни одного поста.
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {posts.map(post => (
               <article key={post._id} style={{
-                backgroundColor: '#1c7db1',
+                backgroundColor: 'var(--bg-card)',
                 borderRadius: '8px',
                 padding: '16px',
                 boxShadow: '0 4px 10px rgba(0,0,0,0.1)'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-                  <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#fff', color: '#0088cc', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--bg-card)', color: 'var(--text-main)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <User size={20} />
                   </div>
                   <strong>{user?.name}</strong>

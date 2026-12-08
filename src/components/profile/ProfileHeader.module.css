@@ -16,8 +16,8 @@
   width: 90px;
   height: 90px;
   border-radius: 50%;
-  background: #fff;
-  color: #0088cc;
+  background-color: var(--bg-card); 
+  color: var(--text-main);
   display: flex;
   align-items: center;
   justify-content: center;

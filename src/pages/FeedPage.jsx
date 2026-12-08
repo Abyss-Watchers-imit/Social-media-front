@@ -41,44 +41,38 @@ export default function FeedPage() {
   };
 
   const handleFileChange = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    try {
-      setIsCompressing(true);
-      const compressed = await compressImage(file);
-      setNewImageFile(compressed);
-      setPreviewUrl(URL.createObjectURL(compressed));
-    } catch (err) {
-      toast.error('Не удалось обработать картинку');
-    } finally {
-      setIsCompressing(false);
-    }
-  };
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    setIsCompressing(true);
+    const compressed = await compressImage(file);
+    setNewImageFile(compressed);
+    setPreviewUrl(URL.createObjectURL(compressed));
+  } catch {
+    toast.error('Не удалось обработать картинку');
+  } finally {
+    setIsCompressing(false);
+  }
+};
 
-  const handleRemoveImage = () => {
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    setNewImageFile(null);
-    setPreviewUrl(null);
-    if (fileInputRef.current) fileInputRef.current.value = '';
-  };
+const handleAddPost = async () => {
+  if ((!newText.trim() && !newImageFile) || isCompressing) return; 
 
-  const handleAddPost = async () => {
-    if (!newText.trim() && !newImageFile) return;
-    if (isCompressing) return;
-    try {
-      setSubmitting(true);
-      const newPost = await createPost(newText, newImageFile);
-      setPosts([newPost, ...posts]);
-      setNewText('');
-      handleRemoveImage();
-      setIsFormOpen(false);
-      toast.success('Пост опубликован!');
-    } catch (err) {
-      toast.error(err.message || 'Ошибка публикации');
-    } finally {
-      setSubmitting(false);
-    }
-  };
+  try {
+    setSubmitting(true);
+    const newPost = await createPost(newText, newImageFile);
+    setPosts([newPost, ...posts]);
+    
+    setNewText('');
+    handleRemoveImage();
+    setIsFormOpen(false);
+    toast.success('Пост опубликован!');
+  } catch (err) {
+    toast.error(err.message || 'Ошибка публикации');
+  } finally {
+    setSubmitting(false);
+  }
+};
 
   const handleLike = async (postId) => {
     let prevSnapshot = null;
