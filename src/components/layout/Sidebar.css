@@ -1,0 +1,57 @@
+.sidebar-area {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    background-color: var(--bg-sidebar);
+    color: var(--text-main);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.user-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-main);
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-link-btn {
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    width: 100%;
+}
+
+.nav-link:hover,
+.nav-link.active,
+.nav-link-btn:hover {
+    background-color: rgba(128, 128, 128, 0.2);
+    transform: translateX(4px);
+}

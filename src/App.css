@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -7,12 +8,12 @@ html, body, #root {
   padding: 0;
   width: 100vw;
   height: 100vh;
-  overflow: hidden;
+  overflow: hidden; 
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-[data-theme="light"] {
-  --bg-main: #8da0ff;
+:root {
+  --bg-main: #8da0ff ;
   --bg-card: #1c7db1;
   --bg-sidebar: #0088cc;
   --bg-header: #0077c2;
@@ -20,7 +21,7 @@ html, body, #root {
   --text-muted: rgba(255, 255, 255, 0.7);
 }
 
-[data-theme="dark"] {
+[data-theme="light"] {
   --bg-main: #f0f2f5;
   --bg-card: #ffffff;
   --bg-sidebar: #e4e6eb;
@@ -44,37 +45,12 @@ body {
   transition: background 0.3s ease, color 0.3s ease;
 }
 
-
 .app-grid {
   display: grid;
   grid-template-rows: 50px 1fr;
   grid-template-columns: 220px 1fr;
   width: 100vw;
   height: 100vh;
-}
-
-.header-area {
-  grid-column: 1 / -1;
-  grid-row: 1 / 2;
-  background-color: var(--bg-header);
-  color: var(--text-main);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  font-weight: bold;
-  transition: background-color 0.3s ease;
-}
-
-.sidebar-area {
-  grid-column: 1 / 2;
-  grid-row: 2 / 3;
-  background-color: var(--bg-sidebar);
-  color: var(--text-main);
-  padding: 15px;
-  display: flex;
-  flex-direction: column;
-  transition: background-color 0.3s ease;
 }
 
 .content-area {
@@ -87,31 +63,6 @@ body {
   align-items: flex-start;
   color: var(--text-main);
   animation: pageFadeIn 0.4s ease-out forwards;
-}
-
-.sidebar-user {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 25px;
-  font-weight: bold;
-}
-
-.nav-link {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text-main);
-  text-decoration: none;
-  padding: 10px;
-  border-radius: 6px;
-  margin-bottom: 5px;
-  transition: background-color 0.2s ease, transform 0.2s ease, padding-left 0.2s ease;
-}
-
-.nav-link:hover, .nav-link.active {
-  background-color: rgba(255, 255, 255, 0.15);
-  transform: translateX(4px);
 }
 
 @keyframes pageFadeIn {

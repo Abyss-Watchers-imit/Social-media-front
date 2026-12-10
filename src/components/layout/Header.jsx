@@ -1,28 +1,24 @@
 import React from 'react';
-import { Sun, Moon } from 'lucide-react';
+import { Sun, Moon, Palette } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
+import './Header.css'; 
+
+const THEME_NAMES = { dark: 'Темная', light: 'Светлая', blue: 'Синяя' };
 
 export default function Header() {
   const { theme, toggleTheme } = useTheme();
 
+  const getIcon = () => {<Moon size={20} />
+    if (theme === 'light') return <Sun size={20} />;
+    if (theme === 'blue') return <Palette size={20} />;
+    return <Sun size={20} />;
+  };
+
   return (
-    <div className="header-area" style={{ display: 'flex', justifyContent: 'space-between', padding: '0 20px' }}>
+    <div className="header-area">
       <div>Какая-то Соцсеть</div>
-      
-      <button 
-        onClick={toggleTheme}
-        style={{
-          background: 'none',
-          border: 'none',
-          color: 'var(--text-main)',
-          cursor: 'pointer',
-          display: 'flex',
-          alignItems: 'center',
-          padding: '8px'
-        }}
-        title="Переключить тему"
-      >
-        {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+      <button onClick={toggleTheme} className="theme-toggle" >
+        {getIcon()}
       </button>
     </div>
   );

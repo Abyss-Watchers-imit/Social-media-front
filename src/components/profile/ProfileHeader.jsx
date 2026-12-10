@@ -1,4 +1,5 @@
 import React from 'react';
+import Avatar from '../ui/Avatar';
 import { User, Mail } from 'lucide-react';
 import { useUser } from '../../context/UserContext';
 import styles from './ProfileHeader.module.css';
@@ -8,11 +9,7 @@ export default function ProfileHeader() {
 
   return (
     <div className={styles.header}>
-      <div className={styles.avatarWrap}>
-        {user?.avatar
-          ? <img src={user.avatar} alt="Avatar" className={styles.avatarImg} />
-          : <User size={48} />}
-      </div>
+      <Avatar name={user?.name} avatarUrl={user?.avatar} size={90} />
       <div className={styles.info}>
         <h1 className={styles.name}>
           {user?.name || 'Гость'}

@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { login } from '../api/auth';
 import { useUser } from '../context/UserContext';
+import './AuthPage.css'; 
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -12,24 +13,59 @@ export default function LoginPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    if (!email.trim() || !password.trim()) {
+      return toast.error('Заполните email и пароль');
+    }
+
     try {
-      const { token, user } = await login(email, password);
-      localStorage.setItem('token', token);
-      setUser(user);
-      toast.success(`Добро пожаловать, ${user.name}!`);
+    
+      const data = await login(email, password);
+      
+      if (!data || !data.token || !data.user) {
+        throw new Error('Сервер вернул некорректные данные');
+      }
+
+      localStorage.setItem('token', data.token);
+      setUser(data.user);
+      
+      toast.success(`Добро пожаловать, ${data.user.name || 'друг'}!`);
       navigate('/feed');
+      
     } catch (err) {
-      toast.error(err.message);
+      toast.error(err.message || 'Не удалось войти');
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ maxWidth: 400, margin: '80px auto', padding: 20 }}>
-      <h2>Вход</h2>
-      <input placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} style={{ width: '100%', marginBottom: 10, padding: 8 }} />
-      <input type="password" placeholder="Пароль" value={password} onChange={e => setPassword(e.target.value)} style={{ width: '100%', marginBottom: 10, padding: 8 }} />
-      <button type="submit" style={{ padding: '10px 20px' }}>Войти</button>
-      <p style={{ marginTop: 12 }}>Нет аккаунта? <Link to="/register">Регистрация</Link></p>
-    </form>
+    <div className="auth-wrapper">
+      <form onSubmit={handleSubmit} className="auth-form">
+        <h2 className="auth-title">Вход</h2>
+        
+        <input 
+          type="email" 
+          placeholder="Email" 
+          value={email} 
+          onChange={e => setEmail(e.target.value)} 
+          className="auth-input" 
+        />
+        
+        <input 
+          type="password" 
+          placeholder="Пароль" 
+          value={password} 
+          onChange={e => setPassword(e.target.value)} 
+          className="auth-input" 
+        />
+        
+        <button type="submit" className="auth-button login-btn">
+          Войти
+        </button>
+        
+        <p className="auth-footer">
+          Нет аккаунта? <Link to="/register" className="auth-link">Регистрация</Link>
+        </p>
+      </form>
+    </div>
   );
 }

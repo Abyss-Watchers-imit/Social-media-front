@@ -2,12 +2,12 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const ThemeContext = createContext();
 
-const THEMES = ['dark', 'light', 'blue'];
+const THEMES = ['light', 'dark', 'blue'];
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem('theme');
-    return THEMES.includes(saved) ? saved : 'dark';
+    return THEMES.includes(saved) ? saved : 'light';
   });
 
   useEffect(() => {
